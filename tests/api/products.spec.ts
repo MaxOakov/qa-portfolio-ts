@@ -28,6 +28,7 @@ function expectProductSchema(product: unknown): void {
       stock: expect.any(Number),
     }),
   );
+  // expect.any(Number) also accepts floats, so check separately that the id and stock are integers.
   expect(Number.isInteger((product as Product).id)).toBe(true);
   expect(Number.isInteger((product as Product).stock)).toBe(true);
 }
@@ -62,6 +63,7 @@ test.describe('API: Products', { tag: '@api' }, () => {
     expect(body.id).toBe(1);
   });
 
+  // Boundary values: ids start at 1, and 99999 is far past the end of the catalog.
   for (const productId of [0, 99999]) {
     test(`Non-existent product returns 404: id=${productId}`, async ({ api }) => {
       const resp = await api.product(productId);
@@ -75,6 +77,7 @@ test.describe('API: Products', { tag: '@api' }, () => {
     expect(resp.status()).toBe(200);
     const { products } = (await resp.json()) as ProductList;
     expect(products.length, 'search returned nothing').toBeGreaterThan(0);
+    // dummyjson matches the query against title, description and category, not only the title.
     for (const p of products) {
       const text = `${p.title} ${p.description ?? ''} ${p.category ?? ''}`.toLowerCase();
       expect(text).toContain('phone');
@@ -87,6 +90,7 @@ test.describe('API: Products', { tag: '@api' }, () => {
     expect(resp.status()).toBe(201);
     const body = await resp.json();
     expect(body.id).toBeTruthy();
+    // toMatchObject ignores extra fields in the response and only checks the sent ones.
     expect(body).toMatchObject(payload);
   });
 });

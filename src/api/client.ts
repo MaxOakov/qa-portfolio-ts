@@ -1,4 +1,8 @@
-/** Thin wrapper over Playwright's APIRequestContext for dummyjson.com. */
+/**
+ * Thin wrapper over Playwright's APIRequestContext for dummyjson.com.
+ * Paths are relative: the base URL comes from the `api` project in playwright.config.ts.
+ * Each call is wrapped in test.step so it shows up as a named step in the Allure report.
+ */
 import { test, type APIRequestContext, type APIResponse } from '@playwright/test';
 
 export interface ProductPayload {
@@ -38,6 +42,7 @@ export class DummyJsonClient {
     );
   }
 
+  /** dummyjson only simulates creation: it echoes the payload with a new id but does not store it. */
   addProduct(payload: ProductPayload): Promise<APIResponse> {
     return test.step('POST /products/add', () => this.request.post('/products/add', { data: payload }));
   }

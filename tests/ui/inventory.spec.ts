@@ -49,6 +49,7 @@ test.describe('Products & Cart', { tag: '@ui' }, () => {
 
   test('Cart persists after page reload', async ({ inventory, page }) => {
     await inventory.addToCart(BACKPACK);
+    // saucedemo keeps the cart in localStorage, so it should survive a reload.
     await page.reload();
     await expect(inventory.cartBadge).toHaveText('1');
   });

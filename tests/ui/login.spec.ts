@@ -33,6 +33,8 @@ test.describe('Login', { tag: '@ui' }, () => {
   }
 
   test('Protected page is not accessible without login', async ({ page }) => {
+    // Uses the raw `page` fixture on purpose: no login step, start on a protected URL.
+    // saucedemo redirects back to the login page and shows an error.
     await page.goto('/inventory.html');
     await expect(page.getByTestId('error')).toContainText('You can only access');
   });

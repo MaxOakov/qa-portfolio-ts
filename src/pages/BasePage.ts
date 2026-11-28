@@ -5,6 +5,7 @@ export abstract class BasePage {
 
   constructor(readonly page: Page) {}
 
+  /** Navigates relative to the project's baseURL and returns the page object, so calls can be chained. */
   async open(): Promise<this> {
     await this.page.goto(this.path);
     return this;

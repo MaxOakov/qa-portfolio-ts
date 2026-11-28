@@ -16,11 +16,14 @@ export default defineConfig({
     {
       name: 'ui',
       testDir: './tests/ui',
+      // saucedemo uses `data-test` instead of Playwright's default `data-testid`,
+      // so getByTestId() is pointed at that attribute.
       use: { ...devices['Desktop Chrome'], baseURL: UI_BASE_URL, testIdAttribute: 'data-test' },
     },
     {
       name: 'api',
       testDir: './tests/api',
+      // No browser is launched here: API tests only use the `request` fixture.
       use: { baseURL: API_BASE_URL },
     },
   ],

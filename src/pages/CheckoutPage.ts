@@ -12,11 +12,16 @@ export class CartPage extends BasePage {
   }
 }
 
+/**
+ * Covers the whole checkout flow: step one (customer info), step two (overview) and the
+ * completion page. They are separate URLs but share one simple UI, so one object is enough.
+ */
 export class CheckoutPage extends BasePage {
   protected readonly path = '/checkout-step-one.html';
 
   readonly error = this.byTestId('error');
   readonly completeHeader = this.byTestId('complete-header');
+  // Sum of item prices before tax, shown on the overview step.
   readonly itemTotal = this.page.locator('.summary_subtotal_label');
 
   async fillCustomer(customer: Customer): Promise<void> {

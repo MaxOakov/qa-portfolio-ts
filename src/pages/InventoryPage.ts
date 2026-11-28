@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { BasePage } from './BasePage';
 
+/** `value` attributes of the sort <select>: name A-Z, name Z-A, price low-high, price high-low. */
 export type SortOption = 'az' | 'za' | 'lohi' | 'hilo';
 
 export class InventoryPage extends BasePage {
@@ -15,6 +16,7 @@ export class InventoryPage extends BasePage {
   readonly menuButton = this.page.locator('#react-burger-menu-btn');
   readonly logoutLink = this.byTestId('logout-sidebar-link');
 
+  /** saucedemo builds button test ids from the product name: "Sauce Labs Backpack" -> "sauce-labs-backpack". */
   private static slug(productName: string): string {
     return productName.toLowerCase().replaceAll(' ', '-');
   }
@@ -37,6 +39,7 @@ export class InventoryPage extends BasePage {
     });
   }
 
+  /** Prices in display order, parsed from text like "$29.99". */
   async prices(): Promise<number[]> {
     const texts = await this.itemPrices.allInnerTexts();
     return texts.map((p) => Number.parseFloat(p.replace('$', '')));

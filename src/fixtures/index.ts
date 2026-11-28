@@ -5,6 +5,8 @@ import { CartPage, CheckoutPage } from '../pages/CheckoutPage';
 import { InventoryPage } from '../pages/InventoryPage';
 import { LoginPage } from '../pages/LoginPage';
 
+// Fixtures are created lazily: a test only gets what it lists in its arguments, and every
+// test gets a fresh browser context, so cart and login state never leak between tests.
 interface Fixtures {
   loginPage: LoginPage;
   /** Logged-in standard user on the products page. */
