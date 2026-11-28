@@ -4,6 +4,8 @@
 
 UI and API tests for two public demo apps: [saucedemo.com](https://www.saucedemo.com) for the UI and [dummyjson.com](https://dummyjson.com) for the API.
 
+The Allure report is live at https://maxoakov.github.io/qa-portfolio-ts/
+
 ## What's tested
 
 **UI (saucedemo.com)**
