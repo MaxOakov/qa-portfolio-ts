@@ -1,4 +1,4 @@
-import { test as base } from '@playwright/test';
+import { expect, test as base } from '@playwright/test';
 import { DummyJsonClient } from '../api/client';
 import { SauceUsers } from '../data/testData';
 import { CartPage, CheckoutPage } from '../pages/CheckoutPage';
@@ -23,8 +23,10 @@ export const test = base.extend<Fixtures>({
 
   inventory: async ({ loginPage }, use) => {
     await loginPage.login(SauceUsers.STANDARD);
-    await use(new InventoryPage(loginPage.page));
-  },
+    const inventory = new InventoryPage(loginPage.page);
+    await expect(inventory.items.first()).toBeVisible(); // чекаємо товари ДО тесту
+    await use(inventory);
+},
 
   cartPage: async ({ page }, use) => {
     await use(new CartPage(page));

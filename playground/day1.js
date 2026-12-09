@@ -38,6 +38,8 @@ for (const bad of ['', 'abc']) {
   }
 }
 
+
+
 console.log('');
 console.log('task 3 -----------------------');
 

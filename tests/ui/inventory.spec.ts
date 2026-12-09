@@ -53,4 +53,11 @@ test.describe('Products & Cart', { tag: '@ui' }, () => {
     await page.reload();
     await expect(inventory.cartBadge).toHaveText('1');
   });
+
+  test('All product prices are positive', async ({ inventory }) => {
+    const prices = await inventory.prices();
+    expect(prices.length, 'no prices found on the page').toBeGreaterThan(0);
+    expect(prices.filter((p) => p <= 0)).toEqual([]);
+  });
+
 });
