@@ -23,6 +23,8 @@ export const Errors = {
   USERNAME_REQUIRED: 'Epic sadface: Username is required',
   PASSWORD_REQUIRED: 'Epic sadface: Password is required',
   FIRST_NAME_REQUIRED: 'Error: First Name is required',
+  LAST_NAME_REQUIRED: 'Error: Last Name is required',
+  POSTAL_CODE_REQUIRED: 'Error: Postal Code is required',
 } as const;
 
 export interface Customer {

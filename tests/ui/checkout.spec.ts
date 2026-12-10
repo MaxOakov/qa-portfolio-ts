@@ -1,6 +1,7 @@
 import * as allure from 'allure-js-commons';
 import { expect, test } from '../../src/fixtures';
 import { Errors, randomCustomer } from '../../src/data/testData';
+import type { Customer } from '../../src/data/testData';
 
 test.describe('Checkout', { tag: '@ui' }, () => {
   test.beforeEach(async () => {
@@ -23,13 +24,33 @@ test.describe('Checkout', { tag: '@ui' }, () => {
     await expect(checkoutPage.completeHeader).toHaveText('Thank you for your order!');
   });
 
-  test('Checkout requires first name', async ({ inventory, cartPage, checkoutPage }) => {
-    await inventory.addToCart('Sauce Labs Backpack');
-    await inventory.openCart();
-    await cartPage.checkout();
+  // Fixing check of errors for al fields
+  // test('Checkout requires first name', async ({ inventory, cartPage, checkoutPage }) => {
+  //   await inventory.addToCart('Sauce Labs Backpack');
+  //   await inventory.openCart();
+  //   await cartPage.checkout();
 
-    await checkoutPage.fillCustomer(randomCustomer({ firstName: '' }));
-    await checkoutPage.continue();
-    await expect(checkoutPage.error).toHaveText(Errors.FIRST_NAME_REQUIRED);
-  });
+  //   await checkoutPage.fillCustomer(randomCustomer({ firstName: '' }));
+  //   await checkoutPage.continue();
+  //   await expect(checkoutPage.error).toHaveText(Errors.FIRST_NAME_REQUIRED);
+  // });
+
+
+  const requiredFields: { field: keyof Customer; error: string }[] = [
+    { field: 'firstName', error: Errors.FIRST_NAME_REQUIRED },
+    { field: 'lastName', error: Errors.LAST_NAME_REQUIRED },
+    { field: 'postalCode', error: Errors.POSTAL_CODE_REQUIRED },
+  ];
+
+  for (const { field, error } of requiredFields) {
+    test(`Checkout requires ${field}`, async ({ inventory, cartPage, checkoutPage }) => {
+      await inventory.addToCart('Sauce Labs Backpack');
+      await inventory.openCart();
+      await cartPage.checkout();
+
+      await checkoutPage.fillCustomer(randomCustomer({ [field]: '' }));
+      await checkoutPage.continue();
+      await expect(checkoutPage.error).toHaveText(error);
+    });
+  }
 });
